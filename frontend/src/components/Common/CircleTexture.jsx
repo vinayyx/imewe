@@ -1,9 +1,12 @@
 export const THEMES = {
-  purple: ["#7c3aed", "#6d28d9", "#2563eb"],
-  pink: ["#ec4899", "#db2777", "#9333ea"],
-  ocean: ["#06b6d4", "#0284c7", "#4f46e5"],
-  green: ["#10b981", "#059669", "#0284c7"],
-  orange: ["#f97316", "#ea580c", "#db2777"],
+  grape: ["#9d00ff", "#d100d1", "#ff007a"],   // jamun masala
+  mirchi: ["#ff003c", "#ff3d00", "#ff7a00"],  // laal mirch
+  candy: ["#ff0a8a", "#c026ff", "#5b2bff"],   // candy pop
+  electric: ["#0066ff", "#5a00ff", "#b100ff"], // electric blue
+  aqua: ["#00a6d6", "#0072ff", "#7a00ff"],    // neon samundar
+  imli: ["#e6007e", "#ff2d55", "#ff6a00"],    // imli chutney
+  pudina: ["#00a86b", "#00968f", "#0061ff"],  // pudina fresh
+  mango: ["#ff8a00", "#ff4d00", "#e8005a"],   // aam panna
 };
 
 const NAMES = Object.keys(THEMES);

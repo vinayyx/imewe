@@ -1,8 +1,4 @@
-
-import {
-  NavLink,
-  useLocation,
-} from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 import {
   MessageCircle,
@@ -16,18 +12,20 @@ import {
   Heart,
   ShoppingBag,
 } from "lucide-react";
+import ComingSoon from "../Common/ComingSoon";
+import { useState } from "react";
 
 const navigation = [
   { icon: MessageCircle, path: "/", label: "Messages" },
   { icon: Play, path: "/app", label: "Meet" },
   { icon: LinkIcon, path: "/app/refer", label: "Refer a Friend" },
-  { icon: MessagesSquare, path: "/app/chat", label: "DMs" },
-  { icon: Users, path: "/app/friends", label: "Friends" },
-  { icon: Heart, path: "/app/dating", label: "Swipe" },
-  { icon: Bell, path: "/app/settings", label: "Notifications" },
-  { icon: Clock, path: "/app/chat", label: "History" },
-  { icon: Trophy, path: "/app/rooms", label: "Rooms" },
-  { icon: ShoppingBag, path: "/app/profile", label: "Store" },
+  { icon: MessagesSquare, path: "/app/chat", label: "DMs" , soon: true },
+  { icon: Users, path: "/app/friends", label: "Friends" , soon: true },
+  { icon: Heart, path: "/app/dating", label: "Swipe", soon: true },
+  { icon: Bell, path: "/app/settings", label: "Notifications" , soon: true },
+  { icon: Clock, path: "/app/chat", label: "History" , soon: true },
+  { icon: Trophy, path: "/app/rooms", label: "Rooms" , soon: true },
+  { icon: ShoppingBag, path: "/app/profile", label: "Store"  , soon: true },
 ];
 
 const matches = (pathname, path) =>
@@ -39,13 +37,16 @@ export default function DesktopNavigation() {
   const { pathname } = useLocation();
 
   const activeIndex = navigation.findIndex((item) =>
-    matches(pathname, item.path)
+    matches(pathname, item.path),
   );
 
-  return (
-    <aside className="flex h-full w-[64px] shrink-0 flex-col
-      border-r border-white/[0.05] bg-[#1c1c20]">
+  const [feature, setFeature] = useState(null);
 
+  return (
+    <aside
+      className="flex h-full w-[64px] shrink-0 flex-col
+      border-r border-white/[0.05] bg-[#1c1c20]"
+    >
       <nav
         aria-label="Main navigation"
         className="flex h-full flex-col items-center gap-2
@@ -62,6 +63,11 @@ export default function DesktopNavigation() {
               to={item.path}
               title={item.label}
               aria-label={item.label}
+              onClick={(e) => {
+                if (!item.soon) return;
+                e.preventDefault(); // page change roko
+                setFeature(item.label);
+              }}
               aria-current={active ? "page" : undefined}
               className={`group relative grid size-11 shrink-0
                 place-items-center rounded-xl
@@ -93,6 +99,12 @@ export default function DesktopNavigation() {
           );
         })}
       </nav>
+      <ComingSoon
+        popup
+        open={feature !== null}
+        title={feature}
+        onClose={() => setFeature(null)}
+      />
     </aside>
   );
 }

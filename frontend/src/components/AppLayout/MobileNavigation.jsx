@@ -1,21 +1,31 @@
 import { NavLink } from "react-router-dom";
-import { Play, MessagesSquare, Users, Hash, UserCircle, Heart  } from "lucide-react";
-
-
+import {
+  Play,
+  MessagesSquare,
+  Users,
+  Hash,
+  UserCircle,
+  Heart,
+} from "lucide-react";
+import ComingSoon from "../Common/ComingSoon";
+import { useState } from "react";
 
 const items = [
   { icon: Play, label: "Meet", path: "/app" },
-  { icon: MessagesSquare, label: "DMs", path: "/app/phone-dms" },
-  { icon: Users, label: "Friends", path: "/app/friends" },
-  { icon: Heart, label: "Swipe", path: "/app/swipe" },
-  { icon: Hash, label: "Rooms", path: "/app/rooms" },
-  { icon: UserCircle, label: "You", path: "/app/profile" },
+  { icon: MessagesSquare, label: "DMs", path: "/app/phone-dms", soon: true },
+  { icon: Users, label: "Friends", path: "/app/friends", soon: true },
+  { icon: Heart, label: "Swipe", path: "/app/swipe", soon: true },
+  { icon: Hash, label: "Rooms", path: "/app/rooms", soon: true },
+  { icon: UserCircle, label: "You", path: "/app/profile", soon: true },
 ];
 
 export default function MobileNavigation() {
+  const [feature, setFeature] = useState(null);
+
   return (
-    <nav
-      className="
+    <>
+      <nav
+        className="
         fixed bottom-3 left-3 right-3 z-49
         flex h-[68px] items-center justify-around
         rounded-[24px]
@@ -27,31 +37,36 @@ export default function MobileNavigation() {
         backdrop-saturate-200
         supports-[backdrop-filter]:bg-[#292630]/60
       "
-      style={{
-        WebkitBackdropFilter: "blur(24px) saturate(200%)",
-        paddingBottom: "env(safe-area-inset-bottom, 0px)",
-      }}
-    >
-      {items.map((item) => {
-        const Icon = item.icon;
+        style={{
+          WebkitBackdropFilter: "blur(24px) saturate(200%)",
+          paddingBottom: "env(safe-area-inset-bottom, 0px)",
+        }}
+      >
+        {items.map((item) => {
+          const Icon = item.icon;
 
-        return (
-          <NavLink
-            key={item.label}
-            to={item.path}
-            end={item.path === "/app"}
-            className={({ isActive }) => `
+          return (
+            <NavLink
+              key={item.label}
+              to={item.path}
+              end={item.path === "/app"}
+              onClick={(e) => {
+                if (!item.soon) return;
+                e.preventDefault(); // page change roko
+                setFeature(item.label);
+              }}
+              className={({ isActive }) => `
               group relative flex h-[54px] min-w-0 flex-1
               flex-col items-center justify-center gap-1
               rounded-2xl transition-all duration-300 ease-out
               ${isActive ? "text-white" : "text-white/50"}
             `}
-          >
-            {({ isActive }) => (
-              <>
-                {/* Animated glass background */}
-                <span
-                  className={`
+            >
+              {({ isActive }) => (
+                <>
+                  {/* Animated glass background */}
+                  <span
+                    className={`
                     absolute inset-x-1 inset-y-0.5
                     rounded-2xl border
                     transition-all duration-300 ease-out
@@ -61,13 +76,13 @@ export default function MobileNavigation() {
                         : "scale-90 border-transparent bg-transparent opacity-0"
                     }
                   `}
-                />
+                  />
 
-                {/* Icon */}
-                <Icon
-                  size={21}
-                  strokeWidth={isActive ? 2.4 : 1.9}
-                  className={`
+                  {/* Icon */}
+                  <Icon
+                    size={21}
+                    strokeWidth={isActive ? 2.4 : 1.9}
+                    className={`
                     relative z-10 transition-all duration-300
                     ${
                       isActive
@@ -75,34 +90,42 @@ export default function MobileNavigation() {
                         : "group-hover:scale-110 group-hover:text-white"
                     }
                   `}
-                />
+                  />
 
-                {/* Label */}
-                <span
-                  className={`
+                  {/* Label */}
+                  <span
+                    className={`
                     relative z-10 text-[10px] font-medium
                     transition-all duration-300
                     ${isActive ? "text-white" : "text-white/50"}
                   `}
-                >
-                  {item.label}
-                </span>
+                  >
+                    {item.label}
+                  </span>
 
-                {/* Active indicator */}
-                <span
-                  className={`
+                  {/* Active indicator */}
+                  <span
+                    className={`
                     absolute -bottom-0.5 h-[3px] w-4
                     rounded-full bg-purple-300
                     shadow-[0_0_8px_rgba(192,132,252,0.8)]
                     transition-all duration-300
                     ${isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"}
                   `}
-                />
-              </>
-            )}
-          </NavLink>
-        );
-      })}
-    </nav>
+                  />
+                </>
+              )}
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      <ComingSoon
+        popup
+        open={feature !== null}
+        title={feature}
+        onClose={() => setFeature(null)}
+      />
+    </>
   );
 }

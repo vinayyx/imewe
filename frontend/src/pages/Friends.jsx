@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { UserPlus, Users, Shuffle } from "lucide-react";
 import FriendsList from "../components/Common/FriendsList";
 import useFriends, { removeFriend } from "../components/Common/useFriends";
+import ComingSoon from "../components/Common/ComingSoon";
 
 const press =
   "touch-manipulation transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
@@ -24,6 +25,7 @@ export default function Friends({
     onRandomChat ? onRandomChat() : navigate("/app/meet");
 
   return (
+   
     <div className="flex h-full min-h-0 w-full flex-col  bg-[#303135] text-white">
       <div className="mx-auto flex min-h-0 w-full  flex-1 flex-col">
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 pb-3 pt-5 md:px-6">
