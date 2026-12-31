@@ -5,57 +5,45 @@ import MatchLoading from "../components/Loading/MatchLoading";
 import ChatRoom from "../components/Meet/ChatRoom";
 
 export default function Meet() {
-  const [searching, setSearching] = useState(false);
-  const [inChatRoom, setInChatRoom] = useState(true);
+  const [view, setView] = useState("home"); // "home" | "searching" | "chat"
 
-  if (searching) {
+  if (view !== "home") {
     return (
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
-        <MatchLoading
-          onCancel={() => {
-            setSearching(false);
-            setInChatRoom(false);
-          }}
-        />
-      </div>
-    );
-  }
-
-  if (inChatRoom) {
-    return (
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
-        <ChatRoom
-          onEnd={() => setInChatRoom(false)}
-          onSkip={() => setSearching(true)}
-        />
+      <div className="flex h-full min-h-0 w-full flex-col  ">
+        {view === "searching" ? (
+          <MatchLoading onCancel={() => setView("home")} />
+        ) : (
+          <ChatRoom
+            onEnd={() => setView("home")}
+            onSkip={() => setView("searching")}
+          />
+        )}
       </div>
     );
   }
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-1 flex-col">
+    <div className="flex h-full min-h-0 w-full flex-col  p-1 md:p-3">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-[22px] bg-[#303135]">
+        {/* max-w: badi screen pe content faila hua na lage */}
+        <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col gap-3 p-3 sm:gap-4 sm:p-5 lg:p-6">
+          <header className="px-1">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl">
+              Meet someone new
+            </h1>
+            <p className="mt-1 text-sm text-gray-400 lg:text-base [@media(max-height:700px)]:hidden">
+              Pick how you want to meet. Who you meet is up to you.
+            </p>
+          </header>
 
-      {/* Header */}
-      <div className="mb-5 shrink-0 md:mb-7">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl">
-          Meet someone new
-        </h1>
+          <FilterSection />
 
-        <p className="mt-2 hidden text-sm text-gray-400 md:block lg:text-base">
-          Pick how you want to meet. Who you meet is up to you.
-        </p>
+          {/* Card bachi hui jagah leta hai, par 520px se lamba nahi hota */}
+          <div className="flex h-full flex-1 flex-col">
+            <ChatCard onStart={() => setView("searching")} />
+          </div>
+        </div>
       </div>
-
-      {/* Filters */}
-      <div className="mb-2 shrink-0">
-        <FilterSection />
-      </div>
-
-      {/* Chat Card - Remaining Height */}
-      <div className="mt-4 flex min-h-0 min-w-0 flex-1 flex-col md:mt-5">
-        <ChatCard />
-      </div>
-
     </div>
   );
 }

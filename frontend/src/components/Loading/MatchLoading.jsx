@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Users, Globe, Hash, LoaderCircle } from "lucide-react";
+import CircleTexture from "../Common/CircleTexture";
 
 // Bright gradient, har theme ke 3 rang
 const THEMES = [
@@ -13,24 +14,7 @@ const THEMES = [
 
 let visit = Math.floor(Math.random() * THEMES.length);
 
-function Texture({ colors }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl"
-      style={{
-        background: `linear-gradient(to bottom right, ${colors.join(", ")})`,
-      }}
-    >
-      {/* Circle Texture */}
-      <div className="absolute -right-24 -top-40 size-[420px] rounded-full border-[55px] border-white/15" />
-      <div className="absolute -right-10 -top-24 size-[280px] rounded-full bg-white/10" />
-      <div className="absolute -bottom-64 -left-32 size-[480px] rounded-full border-[65px] border-white/15" />
-      <div className="absolute -bottom-40 left-20 size-[260px] rounded-full bg-white/10" />
-      <div className="absolute left-[48%] top-1/2 size-40 -translate-y-1/2 rounded-full border-[25px] border-white/10" />
-    </div>
-  );
-}
+
 
 export default function MatchLoading({
   gender = "Anyone",
@@ -51,9 +35,9 @@ export default function MatchLoading({
 
   return (
     <section
-      className={`relative isolate flex h-full min-h-0 w-full flex-1 flex-col overflow-y-auto rounded-3xl text-white ${className}`}
+      className={`relative isolate flex h-full min-h-0 w-full  flex-1 flex-col overflow-y-auto rounded-3xl text-white ${className}`}
     >
-      <Texture colors={theme} />
+      <CircleTexture  />
 
       <div className="m-auto flex w-full flex-col items-center px-4 py-8 text-center">
         <ul className="flex w-full max-w-md justify-center gap-3 sm:gap-7">

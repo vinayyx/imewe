@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export const THEMES = {
   purple: ["#7c3aed", "#6d28d9", "#2563eb"],
   pink: ["#ec4899", "#db2777", "#9333ea"],
@@ -9,7 +7,28 @@ export const THEMES = {
 };
 
 const NAMES = Object.keys(THEMES);
-let visit = Math.floor(Math.random() * NAMES.length);
+// Yellow random rotation me nahi aata, sirf theme="yellow" dene par
+THEMES.yellow = ["#ffdd45", "#fbbf24", "#f59e0b"];
+
+// File load hote hi ek baar chalta hai: poore app me same rang, refresh par naya
+function pickTheme() {
+  let last = null;
+  try {
+    last = sessionStorage.getItem("texture");
+  } catch {
+    // storage band ho to bhi chalega
+  }
+  const choices = NAMES.filter((name) => name !== last); // pichla rang repeat nahi
+  const pick = choices[Math.floor(Math.random() * choices.length)];
+  try {
+    sessionStorage.setItem("texture", pick);
+  } catch {
+    // ignore
+  }
+  return pick;
+}
+
+const CURRENT = pickTheme();
 
 // "lg" badi screen/card ke liye, "sm" patli bar/button ke liye
 const CIRCLES = {
@@ -28,10 +47,9 @@ const CIRCLES = {
   ],
 };
 
-// theme doge to fixed rang, nahi doge to har mount pe naya
+// theme doge to fixed rang, nahi doge to app ka current rang
 export default function CircleTexture({ theme, size = "lg" }) {
-  const [auto] = useState(() => NAMES[visit++ % NAMES.length]);
-  const colors = THEMES[theme] ?? THEMES[auto];
+  const colors = THEMES[theme] ?? THEMES[CURRENT];
 
   return (
     <div

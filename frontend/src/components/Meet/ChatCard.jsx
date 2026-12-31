@@ -1,5 +1,6 @@
 import { MessageSquare, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import CircleTexture from "../Common/CircleTexture";
 
 export default function ChatCard({
   badge = "ONE ON ONE",
@@ -8,24 +9,18 @@ export default function ChatCard({
   buttonLabel = "Start",
   to = "/app/chat",
   className = "",
+  onStart,
 }) {
   const navigate = useNavigate();
 
   return (
     <section
-      className={`relative flex min-h-[260px] w-full min-w-0 flex-1 items-center overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#2563eb] font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif] text-white antialiased [container-type:inline-size] sm:min-h-[340px] md:min-h-[380px] md:rounded-[32px] ${className}`}
+      className={`relative isolate flex min-h-[220px] w-full min-w-0 flex-1 items-center overflow-hidden rounded-[28px] border border-white/10 font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif] text-white antialiased [container-type:inline-size] md:rounded-[32px] ${className}`}
     >
-      {/* Purple-Blue Circle Texture */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-24 -top-40 size-[420px] rounded-full border-[55px] border-white/15" />
-        <div className="absolute -right-10 -top-24 size-[280px] rounded-full bg-white/10" />
-        <div className="absolute -bottom-64 -left-32 size-[480px] rounded-full border-[65px] border-white/15" />
-        <div className="absolute -bottom-40 left-20 size-[260px] rounded-full bg-white/10" />
-        <div className="absolute left-[48%] top-1/2 size-40 -translate-y-1/2 rounded-full border-[25px] border-white/10" />
-      </div>
+      <CircleTexture />
 
       {/* Content: cqi = card ki width ka 1%, to size apne aap adjust hota hai */}
-      <div className="relative z-10 flex w-full items-center justify-between gap-[4cqi] px-[clamp(1.25rem,6cqi,3rem)] py-7">
+      <div className="relative z-10 flex w-full items-center justify-between gap-[4cqi] px-[clamp(1.25rem,6cqi,3rem)] py-5">
         <div className="min-w-0 max-w-lg flex-1">
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] text-white">
             {badge}
@@ -41,7 +36,7 @@ export default function ChatCard({
 
           <button
             type="button"
-            onClick={() => navigate(to)}
+            onClick={() => (onStart ? onStart() : navigate(to))}
             className="group mt-6 inline-flex min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-bold text-[#4c1d95] shadow-lg shadow-black/25 transition-[background-color,transform] duration-100 hover:bg-[#e9e9ed] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#6d28d9] md:min-h-14 md:px-9 md:text-base"
           >
             {buttonLabel}
